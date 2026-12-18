@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | CampusVoice{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Student Dashboard</h1>
+            <p>Welcome back! Manage your feedback here.</p>
+        </div>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">My Feedback</span>
+            <h2>{{ 	records|length }}</h2>
+            <p>Total submissions</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Portal Status</span>
+            <h2>Active</h2>
+            <p>Your account is active</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="section-heading">
+            <h2>My Feedback History</h2>
+            <a href="{{ url_for('feedback') }}" class="primary-btn">
+                + Submit Feedback
+            </a>
+        </div>
+
+        {% if 	records %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Teacher</th>
+                        <th>Subject</th>
+                        <th>Rating</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in 	records %}
+                    <tr>
+                        <td>{{ item.teacher }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td><span class="rating">{{ item.rating }}/5</span></td>
+                        <td>{{ item.comments or 'No comments' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No feedback submitted yet</h3>
+            <p>Your submitted feedback will appear here.</p>
+            <a href="{{ url_for('feedback') }}" class="primary-btn">
+                Submit Your First Feedback
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

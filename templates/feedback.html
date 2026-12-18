@@ -1,0 +1,69 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit Feedback | CampusVoice{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Submit Feedback</h1>
+            <p>Share your experience and help improve education.</p>
+        </div>
+        <a href="{{ url_for('student_dashboard') }}" class="logout-btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="content-card feedback-card">
+        <div class="section-heading">
+            <h2>Feedback Form</h2>
+        </div>
+
+        <form method="POST" action="{{ url_for('feedback') }}" class="feedback-form">
+
+            <label for="teacher">Teacher Name</label>
+            <input
+                type="text"
+                id="teacher"
+                name="teacher"
+                placeholder="Enter teacher name"
+                required
+            >
+
+            <label for="subject">Subject</label>
+            <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Enter subject name"
+                required
+            >
+
+            <label for="rating">Your Rating</label>
+            <select id="rating" name="rating" required>
+                <option value="">Select rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Average</option>
+                <option value="1">1 - Needs Improvement</option>
+            </select>
+
+            <label for="comments">Your Comments</label>
+            <textarea
+                id="comments"
+                name="comments"
+                rows="5"
+                placeholder="Write your feedback here..."
+            ></textarea>
+
+            <button type="submit" class="primary-btn">
+                Submit Feedback →
+            </button>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CampusVoice{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="brand">
+            <span class="brand-icon">CV</span>
+            <span>CampusVoice</span>
+        </div>
+        <span class="header-tagline">Student Feedback Portal</span>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        © 2026 CampusVoice | Student Feedback Collection System
+    </footer>
+
+</body>
+</html>

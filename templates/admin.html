@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | CampusVoice{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome, Administrator! Monitor student feedback.</p>
+        </div>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Total Feedback</span>
+            <h2>{{ summary.total or 0 }}</h2>
+            <p>All student submissions</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Average Rating</span>
+            <h2>{{ summary.average or 0 }}/5</h2>
+            <p>Overall teaching feedback</p>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Teachers Reviewed</span>
+            <h2>{{ teacher_stats|length }}</h2>
+            <p>Unique teachers</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="section-heading">
+            <h2>Teacher Performance</h2>
+        </div>
+
+        {% if teacher_stats %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Teacher</th>
+                        <th>Responses</th>
+                        <th>Average Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for teacher in teacher_stats %}
+                    <tr>
+                        <td>{{ teacher.teacher }}</td>
+                        <td>{{ teacher.responses }}</td>
+                        <td><span class="rating">{{ teacher.average or 0 }}/5</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-message">No teacher feedback available yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="content-card">
+        <div class="section-heading">
+            <h2>All Student Feedback</h2>
+        </div>
+
+        {% if rows %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Teacher</th>
+                        <th>Subject</th>
+                        <th>Rating</th>
+                        <th>Comments</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in rows %}
+                    <tr>
+                        <td>{{ item.full_name }}</td>
+                        <td>{{ item.teacher }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td><span class="rating">{{ item.rating }}/5</span></td>
+                        <td>{{ item.comments or 'No comments' }}</td>
+                        <td>{{ item.created_at }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No feedback received</h3>
+            <p>Student submissions will appear here.</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}
